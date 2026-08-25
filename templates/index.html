@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureSight - Deepfake Video Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>SecureSight</h1>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link" onclick="showSection('home')">Home</a>
+                <a href="#" class="nav-link dashboard-link" onclick="showSection('dashboard')" style="display: none;">Dashboard</a>
+                <a href="#" class="nav-link" onclick="showSection('about')">About</a>
+                <a href="#" class="nav-link" onclick="showSection('contact')">Contact</a>
+            </div>
+            <div class="nav-auth">
+                <button class="auth-btn login-btn" onclick="showModal('login')">Login</button>
+                <button class="auth-btn register-btn" onclick="showModal('register')">Register</button>
+                <button class="auth-btn logout-btn" onclick="logout()" style="display: none;">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Deepfake Video Detection System</h1>
+                    <p class="hero-tagline">Advanced AI-powered technology to identify and analyze deepfake videos with unprecedented accuracy</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="showSection('dashboard')">Start Detection</button>
+                        <button class="btn btn-secondary" onclick="showSection('about')">Learn More</button>
+                    </div>
+                    <!-- 3D carousel placed below text with spacing, centered -->
+                    <div class="carousel-3d-scene" aria-label="3D auto-rotating image carousel">
+                        <div class="carousel-3d">
+                            <figure><img src="assets/sample1.jpg" alt="Showcase image 1"></figure>
+                            <figure><img src="assets/sample2.jpg" alt="Showcase image 2"></figure>
+                            <figure><img src="assets/sample3.jpg" alt="Showcase image 3"></figure>
+                            <figure><img src="assets/sample4.jpg" alt="Showcase image 4"></figure>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-animation">
+                    <div class="particle-bg"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="container">
+                    <h2 class="section-title">About SecureSight</h2>
+                <div class="about-grid">
+                        <div class="about-card">
+                            <h3>Advanced Detection</h3>
+                        <p>Our cutting-edge AI algorithms analyze video frames at the pixel level to detect even the most sophisticated deepfake manipulations.</p>
+                        </div>
+                        <div class="about-card">
+                            <h3>Real-time Analysis</h3>
+                        <p>Get instant results with our optimized neural networks that can process videos in seconds while maintaining high accuracy.</p>
+                        </div>
+                        <div class="about-card">
+                        <h3>Reliable Results</h3>
+                        <p>Built with state-of-the-art machine learning models trained on millions of authentic and manipulated video samples.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <h2 class="section-title">Contact Us</h2>
+                <div class="contact-content">
+                        <div class="contact-form">
+                        <form id="contactForm">
+                                <div class="form-group">
+                                <input type="text" id="contactName" placeholder="Your Name" required>
+                                </div>
+                                <div class="form-group">
+                                <input type="email" id="contactEmail" placeholder="Your Email" required>
+                                </div>
+                                <div class="form-group">
+                                <textarea id="contactMessage" placeholder="Your Message" rows="5" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Send Message</button>
+                            </form>
+                        </div>
+                        <div class="contact-info">
+                        <h3>Get in Touch</h3>
+                        <p>Have questions about our deepfake detection technology? We're here to help.</p>
+                        <div class="contact-details">
+                            <p><strong>Email:</strong> contact@securesight.ai</p>
+                            <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+                            <p><strong>Address:</strong> 123 AI Street, Tech City, TC 12345</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section">
+            <div class="container">
+
+                <!-- Upload Section -->
+                <div class="upload-section" id="uploadSection">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">📹</div>
+                        <h3>Upload Video for Analysis</h3>
+                        <p>Drag and drop your video file here or click to browse</p>
+                        <input type="file" id="videoInput" accept=".mp4,.avi,.mov" hidden>
+                        <button class="btn btn-secondary" onclick="document.getElementById('videoInput').click()">Browse File</button>
+                        <div class="file-info" id="fileInfo" style="display: none;"></div>
+                    </div>
+                    <button class="btn btn-primary analyze-btn" id="analyzeBtn" onclick="startAnalysis()" disabled>Start Analysis</button>
+                </div>
+
+                <!-- Analysis Overlay -->
+                <div class="analysis-overlay" id="analysisOverlay">
+                    <div class="analysis-content">
+                        <div class="scan-ring">
+                            <div class="scan-circle"></div>
+                            <div class="scan-pulse"></div>
+                        </div>
+                        <h3 id="analysisMessage">Preparing analysis...</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="results-section" id="resultsSection" style="display: none;">
+                    <div class="results-container">
+                        <div class="result-card" id="resultCard">
+                            <div class="result-header">
+                                <h3>Analysis Complete</h3>
+                                <div class="authenticity-score" id="authenticityScore">
+                                    <span class="score-value" id="scoreValue">0%</span>
+                                    <span class="score-label" id="scoreLabel">Real</span>
+                                </div>
+                            </div>
+                            <div class="result-details">
+                                <div class="fake-frames-window" id="fakeFramesWindow">
+                                    <h4>Detected Manipulations</h4>
+                                    <div class="fake-thumbnails">
+                                        <div class="fake-thumb" data-frame="frame1">
+                                            <img src="assets/sample1.jpg" alt="Fake Frame 1">
+                                            <div class="fake-overlay">FAKE</div>
+                                        </div>
+                                        <div class="fake-thumb" data-frame="frame2">
+                                            <img src="assets/sample2.jpg" alt="Fake Frame 2">
+                                            <div class="fake-overlay">FAKE</div>
+                                        </div>
+                                        <div class="fake-thumb" data-frame="frame3">
+                                            <img src="assets/sample3.jpg" alt="Fake Frame 3">
+                                            <div class="fake-overlay">FAKE</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="result-actions">
+                                <button class="btn btn-secondary" onclick="resetAnalysis()">Analyze Another Video</button>
+                                <button class="btn btn-primary" onclick="showSection('dashboard')">Back to Dashboard</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login to SecureSight</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <input type="email" id="loginEmail" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Login</button>
+                <p class="modal-switch">
+                    Don't have an account? 
+                    <a href="#" onclick="switchModal('login', 'register')">Register here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Account</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <input type="text" id="registerName" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="registerEmail" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="registerPassword" placeholder="Password" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Register</button>
+                <p class="modal-switch">
+                    Already have an account? 
+                    <a href="#" onclick="switchModal('register', 'login')">Login here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
